@@ -14,219 +14,378 @@
         body {
             background-color: #121212;
             color: #e0e0e0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
+            line-height: 1.6;
         }
         .container {
-            width: 100%;
-            max-width: 450px;
-            background: #1e1e1e;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            border: 1px solid #2a2a2a;
-        }
-        .header {
-            text-align: center;
-            margin-bottom: 35px;
-        }
-        .header h1 {
-            font-size: 28px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            color: #ffffff;
-            margin-bottom: 5px;
-        }
-        .header p {
-            font-size: 14px;
-            color: #a0a0a0;
-        }
-        .card {
-            background: #252525;
-            border-radius: 15px;
+            max-width: 1100px;
+            margin: 0 auto;
             padding: 20px;
-            margin-bottom: 25px;
-            border: 1px solid #333;
+        }
+        /* Hero Section */
+        header {
             text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle, #251010 0%, #121212 100%);
+            border-bottom: 2px solid #2a1414;
         }
-        .card p {
-            font-size: 15px;
-            line-height: 1.5;
-            color: #cccccc;
-        }
-        .section-title {
-            font-size: 13px;
+        .logo-sub {
+            color: #c92a2a;
+            font-weight: bold;
+            letter-spacing: 4px;
+            font-size: 14px;
             text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: #888;
-            margin-bottom: 15px;
-            padding-left: 5px;
+            margin-bottom: 10px;
         }
-        .grid-links {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 30px;
-        }
-        .grid-links a {
-            display: block;
-            background: #252525;
+        h1 {
+            font-size: 42px;
             color: #ffffff;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        .hero-desc {
+            font-size: 18px;
+            color: #b3b3b3;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+        }
+        .btn-main {
+            display: inline-block;
+            background-color: #c92a2a;
+            color: white;
+            padding: 16px 40px;
             text-decoration: none;
-            padding: 12px;
-            text-align: center;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 500;
-            border: 1px solid #333;
-        }
-        .tariff {
-            background: #252525;
-            border-radius: 15px;
-            padding: 25px;
-            margin-bottom: 20px;
-            border: 1px solid #333;
-            position: relative;
-        }
-        .tariff.popular {
-            border-color: #ffffff;
-        }
-        .badge {
-            position: absolute;
-            top: -12px;
-            right: 20px;
-            background: #ffffff;
-            color: #121212;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 3px 10px;
-            border-radius: 20px;
+            font-weight: bold;
+            border-radius: 4px;
             text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background 0.3s;
         }
-        .tariff h3 {
-            font-size: 20px;
-            color: #ffffff;
-            margin-bottom: 5px;
+        .btn-main:hover {
+            background-color: #a61e1e;
         }
-        .price {
-            font-size: 24px;
-            font-weight: 700;
-            color: #ffffff;
+        /* Section styling */
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #222;
+        }
+        h2 {
+            font-size: 28px;
+            color: #fff;
+            margin-bottom: 30px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: #c92a2a;
+            margin: 10px auto 0 auto;
+        }
+        /* Quote/Philosophy */
+        .quote-box {
+            background-color: #1a1a1a;
+            border-left: 4px solid #c92a2a;
+            padding: 30px;
+            border-radius: 4px;
+            font-style: italic;
+            font-size: 18px;
+            color: #ccc;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        /* Features List */
+        .grid-features {
+            display: block;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        .feature-item {
+            background: #181818;
+            padding: 25px;
             margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #262626;
         }
-        .price span {
-            font-size: 14px;
-            color: #888;
-            font-weight: 400;
+        .feature-item h3 {
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
         }
-        .bullets {
-            list-style: none;
-            margin-bottom: 20px;
+        .feature-item h3::before {
+            content: '🔱';
+            margin-right: 10px;
+            color: #c92a2a;
         }
-        .bullets li {
+        .feature-item ul {
+            margin-left: 25px;
+            margin-top: 10px;
+            color: #b3b3b3;
+        }
+        /* Cards section */
+        .tariffs-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        .tariff-card {
+            background-color: #181818;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 35px 25px;
+            width: 320px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .tariff-card:hover {
+            transform: translateY(-5px);
+            border-color: #c92a2a;
+        }
+        .tariff-card.vip {
+            border: 2px solid #c92a2a;
+            background: linear-gradient(180deg, #181818 0%, #201313 100%);
+        }
+        .tariff-title {
+            font-size: 22px;
+            color: #fff;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .tariff-subtitle {
             font-size: 13px;
-            color: #b0b0b0;
-            margin-bottom: 8px;
-            padding-left: 15px;
+            color: #888;
+            margin-bottom: 20px;
+            min-height: 40px;
+        }
+        .tariff-price {
+            font-size: 32px;
+            color: #fff;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+        .tariff-price span {
+            font-size: 14px;
+            color: #aaa;
+            font-weight: normal;
+        }
+        .tariff-features {
+            text-align: left;
+            margin-bottom: 30px;
+            font-size: 14px;
+            color: #ccc;
+            list-style: none;
+        }
+        .tariff-features li {
+            margin-bottom: 12px;
+            padding-left: 20px;
             position: relative;
         }
-        .bullets li::before {
-            content: "•";
+        .tariff-features li::before {
+            content: '✓';
             position: absolute;
             left: 0;
-            color: #ffffff;
+            color: #c92a2a;
+            font-weight: bold;
         }
-        .btn {
+        .btn-card {
             display: block;
-            background: #ffffff;
-            color: #121212;
+            background-color: #262626;
+            color: #fff;
+            padding: 12px;
             text-decoration: none;
-            padding: 14px;
-            text-align: center;
-            border-radius: 10px;
-            font-size: 15px;
-            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: background 0.2s;
         }
-        .btn-outline {
-            display: block;
-            background: transparent;
-            color: #ffffff;
-            text-decoration: none;
-            padding: 14px;
+        .tariff-card.vip .btn-card, .btn-card:hover {
+            background-color: #c92a2a;
+            color: #fff;
+        }
+        /* Buttons Block */
+        .links-block {
             text-align: center;
-            border-radius: 10px;
-            font-size: 15px;
-            font-weight: 600;
-            border: 1px solid #ffffff;
+            margin-top: 20px;
+        }
+        .btn-secondary {
+            display: inline-block;
+            background-color: transparent;
+            border: 1px solid #444;
+            color: #aaa;
+            padding: 12px 25px;
+            margin: 10px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .btn-secondary:hover {
+            border-color: #fff;
+            color: #fff;
+        }
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #0b0b0b;
+            font-size: 12px;
+            color: #666;
+        }
+        footer a {
+            color: #888;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        footer a:hover {
+            color: #fff;
+        }
+        .legal-info {
+            margin-top: 15px;
+            line-height: 1.8;
         }
     </style>
 </head>
 <body>
 
+    <header>
+        <div class="logo-sub">Проект Андрея • Фрейд 2.0</div>
+        <h1>Трансформация духа и тела</h1>
+        <p class="hero-desc">Умный фитнес, гормональный баланс и психология привычек в одной закрытой экосистеме. Перестань бороться со своим телом — начни им управлять.</p>
+        <a href="#tariffs" class="btn-main">Выбрать программу</a>
+    </header>
+
     <div class="container">
         
-        <div class="header">
-            <h1>ФРЕЙД 2.0</h1>
-            <p>Авторский онлайн-кемп</p>
-        </div>
+        <section id="philosophy">
+            <h2>Философия Фрейд 2.0</h2>
+            <div class="quote-box">
+                «Большинство марафонов ломают вас жесткими диетами и бездумным кардио. Мы пойдем другим путем. Мой подход основан на глубоком понимании женской физиологии и психологии. Мы настроим гормоны, уберем дефициты, выстроим умное питание без срывов и внедрим тренировки, которые дают энергию, а не забирают её. Я даю структуру — ты забираешь результат.»
+            </div>
+        </section>
 
-        <div class="card">
-            <p>Перезагрузка твоего тела и мышления. Пошаговая система трансформации под личным контролем экспертов.</p>
-        </div>
+        <section id="features">
+            <h2>Что входит в программу</h2>
+            <div class="grid-features">
+                <div class="feature-item">
+                    <h3>Умный конструктор питания</h3>
+                    <p>Индивидуальный подбор стратегии питания под твою цель: похудение, рекомпозиция, поддержание или бережный набор формы. Вкусное меню с готовыми КБЖУ и простыми видео-рецептами.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Лабораторный чекап и женское здоровье</h3>
+                    <p>Интегративный подход: разбор дефицитов (ферритин, витамин D, железо). Нагрузки и калораж деликатно адаптируются под фазы вашего женского менструального цикла.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Атлас тренировок премиум-качества</h3>
+                    <p>Прогрессивные силовые комплексы для зала или дома. Специальные блоки: комплексы для идеальной осанки, укрепления тазового дна, МФР и мобильности суставов.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Психология привычек и база лекций</h3>
+                    <p>Лекции о прогрессии весов, управлении кортизолом и стрессом, подробный видео-гайд по легкому ведению дневника питания в приложении FatSecret.</p>
+                </div>
+            </div>
+        </section>
 
-        <div class="section-title">Тест-драйв</div>
-        <div class="grid-links">
-            <a href="#">Пробное меню</a>
-            <a href="#">Пробный тренинг</a>
-        </div>
+        <section id="format">
+            <h2>Как проходит обучение</h2>
+            <p style="text-align: center; max-width: 700px; margin: 0 auto; color: #b3b3b3;">
+                Вся программа развернута в <strong>закрытой и приватной Telegram-группе</strong>. Все материалы структурированы по удобным тематическим папкам. Уроки записаны в видео-формате высокого качества с детальным объяснением биомеханики. Проходи тренировки в удобное время прямо с телефона в зале или дома.
+            </p>
+        </section>
 
-        <div class="section-title">Варианты участия</div>
+        <section id="tariffs">
+            <h2>Программы менторства</h2>
+            <div class="tariffs-container">
+                
+                <!-- Тариф 1 -->
+                <div class="tariff-card">
+                    <div>
+                        <div class="tariff-title">Осознанный старт</div>
+                        <div class="tariff-subtitle">Для тех, кто готов тренироваться по четкой системе самостоятельно.</div>
+                        <div class="tariff-price">4 999 ₽ <span>/ 30 дней</span></div>
+                        <ul class="tariff-features">
+                            <li>Доступ к тренировкам (дом/зал)</li>
+                            <li>Умный конструктор КБЖУ</li>
+                            <li>Гайды по анализам и женскому циклу</li>
+                            <li>Доступ в общий чат участниц</li>
+                            <li><strong>1 личная онлайн-консультация</strong> на старте для постановки целей</li>
+                        </ul>
+                    </div>
+                    <a href="https://t.me/Drezden11" target="_blank" class="btn-outline">Связаться с Андреем</a>
+" class="btn-card">Зафиксировать место</a>
+                </div>
 
-        <!-- Тариф 1 -->
-        <div class="tariff">
-            <h3>Осознанный старт</h3>
-            <div class="price">4 999 ₽ <span>/ мес</span></div>
-            <ul class="bullets">
-                <li>Доступ к закрытой фитнес-платформе</li>
-                <li>Общий план тренировок для дома или зала</li>
-                <li>Конструктор сбалансированного питания</li>
-                <li>Групповой чат поддержки с кураторами</li>
-            </ul>
-            <a href="#" class="btn-outline">Занять место</a>
-        </div>
+                <!-- Тариф 2 -->
+                <div class="tariff-card">
+                    <div>
+                        <div class="tariff-title">Вдохновение & Баланс</div>
+                        <div class="tariff-subtitle">Для тех, кому важен промежуточный контроль и психологическая поддержка.</div>
+                        <div class="tariff-price">8 999 ₽ <span>/ 60 дней</span></div>
+                        <ul class="tariff-features">
+                            <li>Все материалы базового курса</li>
+                            <li>Расширенный трекер привычек</li>
+                            <li><strong>2 глубокие консультации</strong> с Андреем (вводная и на экваторе)</li>
+                            <li>Проверка техники упражнений по видео</li>
+                            <li>Корректировка стратегии похудения</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn-card">Вступить в программу</a>
+                </div>
 
-        <!-- Тариф 2 -->
-        <div class="tariff popular">
-            <div class="badge">Популярно</div>
-            <h3>Вдохновение & Баланс</h3>
-            <div class="price">8 999 ₽ <span>/ мес</span></div>
-            <ul class="bullets">
-                <li>Всё из тарифа «Осознанный старт»</li>
-                <li>Расширенный чекап здоровья и анализов</li>
-                <li>Индивидуальная корректировка меню</li>
-                <li>Мастер-майнды по психологии поведения</li>
-            </ul>
-            <a href="#" class="btn">Занять место</a>
-        </div>
+                <!-- Тариф 3 -->
+                <div class="tariff-card vip">
+                    <div>
+                        <div class="tariff-title">Фрейд 2.0 VIP</div>
+                        <div class="tariff-subtitle">Премиальное личное ведение за руку до результата. Всего 5 мест.</div>
+                        <div class="tariff-price">24 999 ₽ <span>/ 60 дней</span></div>
+                        <ul class="tariff-features">
+                            <li>Полностью индивидуальный план тренировок</li>
+                            <li><strong>Ежедневный аудит тарелок</strong> и КБЖУ</li>
+                            <li>Еженедельные личные созвоны-чекапы</li>
+                            <li>Прямой доступ к Андрею в мессенджере</li>
+                            <li>Психологический коучинг и работа со срывами</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn-card">Забронировать VIP</a>
+                </div>
 
-        <!-- Тариф 3 -->
-        <div class="tariff">
-            <h3>Фрейд 2.0 VIP</h3>
-            <div class="price">24 999 ₽ <span>/ мес</span></div>
-            <ul class="bullets">
-                <li>Полное персональное ведение от Андрея</li>
-                <li>Индивидуальный разбор анализов и дефицитов</li>
-                <li>Личный созвон-разбор раз в неделю</li>
-                <li>Прямая связь в Telegram 24/7</li>
-            </ul>
-            <!-- Кнопка ведет на ТГ Андрея -->
-            <a href="https://t.me/Drezden11" target="_blank" class="btn-outline">Связаться с Андреем</a>
-        </div>
+            </div>
+        </section>
+
+        <section id="test-drive">
+            <h2>Попробуй тест-драйв бесплатно</h2>
+            <div class="links-block">
+                <a href="#" class="btn-secondary">📥 Пробное меню (Презентация)</a>
+                <a href="#" class="btn-secondary">🏋️‍♂️ Пробная тренировка на осанку</a>
+            </div>
+        </section>
 
     </div>
+
+    <footer>
+        <div>
+            <a href="#">Политика конфиденциальности</a> | 
+            <a href="#">Публичная оферта</a> | 
+            <a href="#">Техподдержка</a>
+        </div>
+        <div class="legal-info">
+            ИП Фролов Андрей Александрович<br>
+            ИНН: 772345678901 | ОГРН: 326770000000000<br>
+            © 2026 Проект «ФРЕЙД 2.0». Все права защищены.
+        </div>
+    </footer>
 
 </body>
 </html>
