@@ -3,388 +3,275 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ФРЕЙД 2.0 | Менторство Андрея</title>
+    <title>ФРЕЙД 2.0 — Авторский онлайн-кемп</title>
     <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --card-bg: #141414;
+            --accent-color: #ffffff;
+            --text-main: #ffffff;
+            --text-muted: #888888;
+            --border-color: #222222;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
         }
+
         body {
-            background-color: #121212;
-            color: #e0e0e0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
             line-height: 1.6;
+            padding: 20px 15px;
         }
+
         .container {
-            max-width: 1100px;
+            max-width: 480px;
             margin: 0 auto;
-            padding: 20px;
         }
-        /* Hero Section */
+
         header {
             text-align: center;
-            padding: 80px 20px;
-            background: radial-gradient(circle, #251010 0%, #121212 100%);
-            border-bottom: 2px solid #2a1414;
+            padding: 40px 0 30px;
         }
-        .logo-sub {
-            color: #c92a2a;
-            font-weight: bold;
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
             letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .hero-text {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
             font-size: 14px;
             text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin: 35px 0 15px 5px;
+        }
+
+        .free-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
             margin-bottom: 10px;
         }
-        h1 {
-            font-size: 42px;
-            color: #ffffff;
-            letter-spacing: 1px;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-        }
-        .hero-desc {
-            font-size: 18px;
-            color: #b3b3b3;
-            max-width: 700px;
-            margin: 0 auto 30px auto;
-        }
-        .btn-main {
-            display: inline-block;
-            background-color: #c92a2a;
-            color: white;
-            padding: 16px 40px;
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
             text-decoration: none;
-            font-weight: bold;
-            border-radius: 4px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: background 0.3s;
-        }
-        .btn-main:hover {
-            background-color: #a61e1e;
-        }
-        /* Section styling */
-        section {
-            padding: 60px 0;
-            border-bottom: 1px solid #222;
-        }
-        h2 {
-            font-size: 28px;
-            color: #fff;
-            margin-bottom: 30px;
             text-align: center;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            transition: all 0.2s ease;
         }
-        h2::after {
-            content: '';
-            display: block;
-            width: 60px;
-            height: 3px;
-            background-color: #c92a2a;
-            margin: 10px auto 0 auto;
+
+        .btn-secondary:active {
+            background: var(--border-color);
         }
-        /* Quote/Philosophy */
-        .quote-box {
-            background-color: #1a1a1a;
-            border-left: 4px solid #c92a2a;
-            padding: 30px;
-            border-radius: 4px;
-            font-style: italic;
-            font-size: 18px;
-            color: #ccc;
-            max-width: 850px;
-            margin: 0 auto;
-        }
-        /* Features List */
-        .grid-features {
-            display: block;
-            max-width: 850px;
-            margin: 0 auto;
-        }
-        .feature-item {
-            background: #181818;
-            padding: 25px;
-            margin-bottom: 15px;
-            border-radius: 6px;
-            border: 1px solid #262626;
-        }
-        .feature-item h3 {
-            color: #fff;
-            margin-bottom: 10px;
-            font-size: 20px;
-            display: flex;
-            align-items: center;
-        }
-        .feature-item h3::before {
-            content: '🔱';
-            margin-right: 10px;
-            color: #c92a2a;
-        }
-        .feature-item ul {
-            margin-left: 25px;
-            margin-top: 10px;
-            color: #b3b3b3;
-        }
-        /* Cards section */
-        .tariffs-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            justify-content: center;
-            margin-top: 30px;
-        }
+
         .tariff-card {
-            background-color: #181818;
-            border: 1px solid #333;
-            border-radius: 8px;
-            padding: 35px 25px;
-            width: 320px;
-            text-align: center;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.3s, border-color 0.3s;
-        }
-        .tariff-card:hover {
-            transform: translateY(-5px);
-            border-color: #c92a2a;
-        }
-        .tariff-card.vip {
-            border: 2px solid #c92a2a;
-            background: linear-gradient(180deg, #181818 0%, #201313 100%);
-        }
-        .tariff-title {
-            font-size: 22px;
-            color: #fff;
-            text-transform: uppercase;
-            font-weight: bold;
-            margin-bottom: 10px;
-            letter-spacing: 1px;
-        }
-        .tariff-subtitle {
-            font-size: 13px;
-            color: #888;
-            margin-bottom: 20px;
-            min-height: 40px;
-        }
-        .tariff-price {
-            font-size: 32px;
-            color: #fff;
-            font-weight: bold;
-            margin-bottom: 25px;
-        }
-        .tariff-price span {
-            font-size: 14px;
-            color: #aaa;
-            font-weight: normal;
-        }
-        .tariff-features {
-            text-align: left;
-            margin-bottom: 30px;
-            font-size: 14px;
-            color: #ccc;
-            list-style: none;
-        }
-        .tariff-features li {
-            margin-bottom: 12px;
-            padding-left: 20px;
             position: relative;
         }
-        .tariff-features li::before {
-            content: '✓';
+
+        .tariff-card.featured {
+            border-color: #333333;
+            background: linear-gradient(180deg, #181818 0%, #141414 100%);
+        }
+
+        .badge {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: var(--accent-color);
+            color: var(--bg-color);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tariff-name {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .tariff-price {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .tariff-price span {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .features-list li {
+            font-size: 14px;
+            color: #dddddd;
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 24px;
+        }
+
+        .features-list li::before {
+            content: "✓";
             position: absolute;
             left: 0;
-            color: #c92a2a;
-            font-weight: bold;
+            color: var(--text-muted);
+            font-weight: 700;
         }
-        .btn-card {
-            display: block;
-            background-color: #262626;
-            color: #fff;
-            padding: 12px;
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: var(--bg-color);
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
             text-decoration: none;
-            text-transform: uppercase;
-            font-size: 14px;
-            font-weight: bold;
-            border-radius: 4px;
-            transition: background 0.2s;
-        }
-        .tariff-card.vip .btn-card, .btn-card:hover {
-            background-color: #c92a2a;
-            color: #fff;
-        }
-        /* Buttons Block */
-        .links-block {
             text-align: center;
-            margin-top: 20px;
+            margin-top: auto;
+            transition: opacity 0.2s ease;
         }
-        .btn-secondary {
-            display: inline-block;
-            background-color: transparent;
-            border: 1px solid #444;
-            color: #aaa;
-            padding: 12px 25px;
-            margin: 10px;
-            text-decoration: none;
-            border-radius: 4px;
-            font-size: 14px;
-            transition: all 0.3s;
+
+        .btn-primary:active {
+            opacity: 0.8;
         }
-        .btn-secondary:hover {
-            border-color: #fff;
-            color: #fff;
-        }
-        /* Footer */
+
         footer {
             text-align: center;
-            padding: 40px 20px;
-            background-color: #0b0b0b;
+            padding: 40px 0 20px;
+            color: var(--text-muted);
             font-size: 12px;
-            color: #666;
-        }
-        footer a {
-            color: #888;
-            text-decoration: none;
-            margin: 0 10px;
-        }
-        footer a:hover {
-            color: #fff;
-        }
-        .legal-info {
-            margin-top: 15px;
-            line-height: 1.8;
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="logo-sub">Проект Андрея • Фрейд 2.0</div>
-        <h1>Трансформация духа и тела</h1>
-        <p class="hero-desc">Умный фитнес, гормональный баланс и психология привычек в одной закрытой экосистеме. Перестань бороться со своим телом — начни им управлять.</p>
-        <a href="#tariffs" class="btn-main">Выбрать программу</a>
-    </header>
-
     <div class="container">
         
-        <section id="philosophy">
-            <h2>Философия Фрейд 2.0</h2>
-            <div class="quote-box">
-                «Большинство марафонов ломают вас жесткими диетами и бездумным кардио. Мы пойдем другим путем. Мой подход основан на глубоком понимании женской физиологии и психологии. Мы настроим гормоны, уберем дефициты, выстроим умное питание без срывов и внедрим тренировки, которые дают энергию, а не забирают её. Я даю структуру — ты забираешь результат.»
-            </div>
-        </section>
+        <header>
+            <div class="logo">Фрейд 2.0</div>
+            <div class="subtitle">Авторский онлайн-кемп</div>
+        </header>
 
-        <section id="features">
-            <h2>Что входит в программу</h2>
-            <div class="grid-features">
-                <div class="feature-item">
-                    <h3>Умный конструктор питания</h3>
-                    <p>Индивидуальный подбор стратегии питания под твою цель: похудение, рекомпозиция, поддержание или бережный набор формы. Вкусное меню с готовыми КБЖУ и простыми видео-рецептами.</p>
-                </div>
-                <div class="feature-item">
-                    <h3>Лабораторный чекап и женское здоровье</h3>
-                    <p>Интегративный подход: разбор дефицитов (ферритин, витамин D, железо). Нагрузки и калораж деликатно адаптируются под фазы вашего женского менструального цикла.</p>
-                </div>
-                <div class="feature-item">
-                    <h3>Атлас тренировок премиум-качества</h3>
-                    <p>Прогрессивные силовые комплексы для зала или дома. Специальные блоки: комплексы для идеальной осанки, укрепления тазового дна, МФР и мобильности суставов.</p>
-                </div>
-                <div class="feature-item">
-                    <h3>Психология привычек и база лекций</h3>
-                    <p>Лекции о прогрессии весов, управлении кортизолом и стрессом, подробный видео-гайд по легкому ведению дневника питания в приложении FatSecret.</p>
-                </div>
-            </div>
-        </section>
+        <div class="hero-card">
+            <div class="hero-title">Перезагрузка твоего тела и мышления</div>
+            <div class="hero-text">Пошаговая система трансформации: индивидуальный тренинг, гибкое питание без срывов и глубокий чекап здоровья под личным контролем экспертов.</div>
+        </div>
 
-        <section id="format">
-            <h2>Как проходит обучение</h2>
-            <p style="text-align: center; max-width: 700px; margin: 0 auto; color: #b3b3b3;">
-                Вся программа развернута в <strong>закрытой и приватной Telegram-группе</strong>. Все материалы структурированы по удобным тематическим папкам. Уроки записаны в видео-формате высокого качества с детальным объяснением биомеханики. Проходи тренировки в удобное время прямо с телефона в зале или дома.
-            </p>
-        </section>
+        <div class="section-title">Тест-драйв программы</div>
+        <div class="free-links">
+            <a href="#tariffs" class="btn-secondary">Пробное меню</a>
+            <a href="#tariffs" class="btn-secondary">Пробный тренинг</a>
+        </div>
 
-        <section id="tariffs">
-            <h2>Программы менторства</h2>
-            <div class="tariffs-container">
-                
-                <!-- Тариф 1 -->
-                <div class="tariff-card">
-                    <div>
-                        <div class="tariff-title">Осознанный старт</div>
-                        <div class="tariff-subtitle">Для тех, кто готов тренироваться по четкой системе самостоятельно.</div>
-                        <div class="tariff-price">4 999 ₽ <span>/ 30 дней</span></div>
-                        <ul class="tariff-features">
-                            <li>Доступ к тренировкам (дом/зал)</li>
-                            <li>Умный конструктор КБЖУ</li>
-                            <li>Гайды по анализам и женскому циклу</li>
-                            <li>Доступ в общий чат участниц</li>
-                            <li><strong>1 личная онлайн-консультация</strong> на старте для постановки целей</li>
-                        </ul>
-                    </div>
-                    <a href="#" class="btn-card">Зафиксировать место</a>
-                </div>
+        <div id="tariffs" class="section-title">Выбор формата участия</div>
 
-                <!-- Тариф 2 -->
-                <div class="tariff-card">
-                    <div>
-                        <div class="tariff-title">Вдохновение & Баланс</div>
-                        <div class="tariff-subtitle">Для тех, кому важен промежуточный контроль и психологическая поддержка.</div>
-                        <div class="tariff-price">8 999 ₽ <span>/ 60 дней</span></div>
-                        <ul class="tariff-features">
-                            <li>Все материалы базового курса</li>
-                            <li>Расширенный трекер привычек</li>
-                            <li><strong>2 глубокие консультации</strong> с Андреем (вводная и на экваторе)</li>
-                            <li>Проверка техники упражнений по видео</li>
-                            <li>Корректировка стратегии похудения</li>
-                        </ul>
-                    </div>
-                    <a href="#" class="btn-card">Вступить в программу</a>
-                </div>
+        <!-- Тариф 1 -->
+        <div class="tariff-card">
+            <div class="tariff-name">Осознанный старт</div>
+            <div class="tariff-price">4 999 ₽ <span>/ месяц</span></div>
+            <ul class="features-list">
+                <li>Доступ к закрытой фитнес-платформе</li>
+                <li>Общий план тренировок для дома или зала</li>
+                <li>Конструктор сбалансированного питания</li>
+                <li>Групповой чат поддержки с кураторами</li>
+                <li>Еженедельные отчеты и трекинг прогресса</li>
+            </ul>
+            <a href="#tariffs" class="btn-primary">Занять место</a>
+        </div>
 
-                <!-- Тариф 3 -->
-                <div class="tariff-card vip">
-                    <div>
-                        <div class="tariff-title">Фрейд 2.0 VIP</div>
-                        <div class="tariff-subtitle">Премиальное личное ведение за руку до результата. Всего 5 мест.</div>
-                        <div class="tariff-price">24 999 ₽ <span>/ 60 дней</span></div>
-                        <ul class="tariff-features">
-                            <li>Полностью индивидуальный план тренировок</li>
-                            <li><strong>Ежедневный аудит тарелок</strong> и КБЖУ</li>
-                            <li>Еженедельные личные созвоны-чекапы</li>
-                            <li>Прямой доступ к Андрею в мессенджере</li>
-                            <li>Психологический коучинг и работа со срывами</li>
-                        </ul>
-                    </div>
-                    <a href="#" class="btn-card">Забронировать VIP</a>
-                </div>
+        <!-- Тариф 2 -->
+        <div class="tariff-card featured">
+            <div class="badge">Популярно</div>
+            <div class="tariff-name">Вдохновение & Баланс</div>
+            <div class="tariff-price">8 999 ₽ <span>/ месяц</span></div>
+            <ul class="features-list">
+                <li>Всё из тарифа «Осознанный старт»</li>
+                <li>Расширенный чекап здоровья и анализов</li>
+                <li>Индивидуальная корректировка меню под цели</li>
+                <li>Мастер-майнды и лекции по психологии пищевого поведения</li>
+                <li>Приоритетная поддержка кураторов в мини-группах</li>
+            </ul>
+            <a href="#tariffs" class="btn-primary">Занять место</a>
+        </div>
 
-            </div>
-        </section>
+        <!-- Тариф 3 -->
+        <div class="tariff-card">
+            <div class="tariff-name">Фрейд 2.0 VIP</div>
+            <div class="tariff-price">24 999 ₽ <span>/ месяц</span></div>
+            <ul class="features-list">
+                <li>Полное персональное ведение от Андрея</li>
+                <li>Индивидуальный разбор анализов и дефицитов</li>
+                <li>Личный созвон-разбор раз в неделю</li>
+                <li>Прямая связь в Telegram 24/7 по любым вопросам</li>
+                <li>Коррекция программы в реальном времени</li>
+            </ul>
+            <!-- КНОПКА ВЕДЕТ НА ТЕЛЕГРАМ АНДРЕЯ -->
+            <a href="https://t.me/Drezden11" target="_blank" class="btn-primary">Связаться с Андреем</a>
+        </div>
 
-        <section id="test-drive">
-            <h2>Попробуй тест-драйв бесплатно</h2>
-            <div class="links-block">
-                <a href="#" class="btn-secondary">📥 Пробное меню (Презентация)</a>
-                <a href="#" class="btn-secondary">🏋️‍♂️ Пробная тренировка на осанку</a>
-            </div>
-        </section>
+        <footer>
+            © 2026 ФРЕЙД 2.0. Все права защищены.
+        </footer>
 
     </div>
-
-    <footer>
-        <div>
-            <a href="#">Политика конфиденциальности</a> | 
-            <a href="#">Публичная оферта</a> | 
-            <a href="#">Техподдержка</a>
-        </div>
-        <div class="legal-info">
-            ИП Фролов Андрей Александрович<br>
-            ИНН: 772345678901 | ОГРН: 326770000000000<br>
-            © 2026 Проект «ФРЕЙД 2.0». Все права защищены.
-        </div>
-    </footer>
 
 </body>
 </html>
